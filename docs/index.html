@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F1EA;--surface:#fff;--ink:#382110;--muted:#6b6258;--accent:#409D69;--link:#00635D;--line:#D8D8D8;--land:#D9D6CD;--sea:#EEF3F0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1b1612;--surface:#272019;--ink:#F2ECE4;--muted:#A89F94;--accent:#5FBF8A;--link:#6CCBC2;--line:#3a322a;--land:#3d372f;--sea:#1f2420}}
+:root{color-scheme:dark;--bg:#1b1612;--surface:#272019;--ink:#F2ECE4;--muted:#A89F94;--accent:#5FBF8A;--link:#6CCBC2;--line:#3a322a;--land:#3d372f;--sea:#1f2420;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{color-scheme:light;--bg:#F4F1EA;--surface:#fff;--ink:#382110;--muted:#6b6258;--accent:#409D69;--link:#00635D;--line:#D8D8D8;--land:#D9D6CD;--sea:#EEF3F0}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#1b1612;--surface:#272019;--ink:#F2ECE4;--muted:#A89F94;--accent:#5FBF8A;--link:#6CCBC2;--line:#3a322a;--land:#3d372f;--sea:#1f2420}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Lato,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -87,7 +87,7 @@ h1{font-size:26px;font-weight:900;text-transform:lowercase;letter-spacing:-.4px;
 <script src="config.js"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>(function(){var t=window.Telegram&&Telegram.WebApp;if(!t)return;t.ready();t.expand();try{t.disableVerticalSwipes()}catch(e){}
-function a(){var d=t.colorScheme==="dark";document.documentElement.setAttribute("data-theme",d?"dark":"light");try{t.setHeaderColor(d?"#1b1612":"#F4F1EA");t.setBackgroundColor(d?"#1b1612":"#F4F1EA")}catch(e){}}
+function a(){document.documentElement.setAttribute("data-theme","dark");try{t.setHeaderColor("#1b1612");t.setBackgroundColor("#1b1612")}catch(e){}}
 a();t.onEvent("themeChanged",a)})();</script>
 </head>
 <body>
