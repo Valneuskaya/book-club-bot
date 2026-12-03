@@ -66,10 +66,25 @@ svg .g{cursor:pointer}
 .cbtn{display:flex;gap:8px;margin-top:10px}
 .cbtn button{flex:1;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
 h1,.ct,#panel h2,#stats h3,.kpis b{font-family:'Merriweather',Georgia,serif}
-h1{font-size:26px;font-weight:900;text-transform:lowercase;letter-spacing:-.4px;margin:0 0 2px}
+h1{font-size:clamp(19px,5.2vw,26px);font-weight:900;letter-spacing:-.4px;margin:0 0 2px}
 .card{border-radius:8px}
 .tabs button,.years button,.mapmode button,.cbtn button{border-radius:20px}
 .zoom button{border-radius:6px}
 .ca{color:var(--link)}
 .cbtn button#cb2{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 .tabs button{font-weight:700}
+
+/* Карточки итогов клуба */
+.tabs{flex-wrap:wrap}
+.story-heading{margin:2px 2px 14px}
+.story-overline{margin:0 0 4px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.story-heading h2{margin:0;font-family:'Merriweather',Georgia,serif;font-size:22px}
+.story-frame{display:flex;justify-content:center;margin:0 auto 10px}
+.story-frame canvas{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.story-nav,.story-actions{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto;max-width:520px}
+.story-nav span{min-width:58px;text-align:center;color:var(--muted);font-size:13px}
+.story-nav button,.story-actions button{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.story-nav button{flex:1}
+.story-actions button:first-child{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.story-status{min-height:1.4em;margin:4px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}.tabs button{white-space:nowrap;font-size:12px}.story-actions{flex-direction:column}.story-actions button{width:100%}}
