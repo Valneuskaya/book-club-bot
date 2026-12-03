@@ -52,7 +52,14 @@ a();t.onEvent("themeChanged",a)})();</script>
     <h2 id="storyTitle">Книжный год</h2>
     <p id="storyDescription" class="hint"></p>
   </div>
-  <div class="story-frame"><canvas id="storyCanvas" width="1080" height="1920" role="img" aria-label="Карточка итогов чтения"></canvas></div>
+  <div class="story-frame" style="display:block;width:100%;max-width:360px;min-width:0;margin:0 auto 10px">
+    <canvas id="storyCanvas" width="1080" height="1920" role="img" aria-label="Карточка итогов чтения" style="display:block;width:100%;max-width:100%;min-width:0;height:auto;aspect-ratio:9/16"></canvas>
+  </div>
+  <div id="storySavePreview" class="story-save-preview" hidden>
+    <button id="storySaveClose" type="button">Закрыть</button>
+    <p>Нажмите и удерживайте изображение, затем выберите «Сохранить изображение».</p>
+    <img id="storySaveImage" alt="Карточка клуба для сохранения" draggable="false">
+  </div>
   <div class="story-nav"><button id="storyPrev">← Назад</button><span id="storyCounter">1 из 5</span><button id="storyNext">Дальше →</button></div>
   <div class="story-actions"><button id="storyDownload">Скачать изображение</button></div>
   <p class="hint">Карточка сохраняется в вертикальном формате 1080 × 1920 — для публикации в историях.</p>
@@ -559,7 +566,20 @@ function storyYearWord(n){const m=n%100,d=n%10;return (m>10&&m<15)?'лет':d===
 function storyFileName(){return 'Итоги-книжного-клуба-'+storyInfo().year+'-'+(storyIndex+1)+'.png'}
 $('storyPrev').onclick=()=>{storyIndex=(storyIndex+4)%5;drawStories()};
 $('storyNext').onclick=()=>{storyIndex=(storyIndex+1)%5;drawStories()};
-$('storyDownload').onclick=async()=>{const blob=await storyBlob();if(!blob){$('storyStatus').textContent='Не удалось подготовить изображение.';return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=storyFileName();a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('storyStatus').textContent='Скачивание началось.'};
+function showTelegramSavePreview(blob){
+  const img=$('storySaveImage'),oldUrl=img.dataset.objectUrl;
+  if(oldUrl)URL.revokeObjectURL(oldUrl);
+  const url=URL.createObjectURL(blob);img.src=url;img.dataset.objectUrl=url;$('storySavePreview').hidden=false;
+  $('storyStatus').textContent='Нажмите и удерживайте изображение, чтобы сохранить его.';
+}
+$('storySaveClose').onclick=()=>{const img=$('storySaveImage'),url=img.dataset.objectUrl;$('storySavePreview').hidden=true;img.removeAttribute('src');delete img.dataset.objectUrl;if(url)URL.revokeObjectURL(url)};
+$('storySavePreview').onclick=e=>{if(e.target===$('storySavePreview'))$('storySaveClose').click()};
+$('storyDownload').onclick=async()=>{
+  const blob=await storyBlob();if(!blob){$('storyStatus').textContent='Не удалось подготовить изображение.';return}
+  const tg=window.Telegram&&Telegram.WebApp;
+  if(tg&&tg.initData){showTelegramSavePreview(blob);return}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=storyFileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('storyStatus').textContent='Скачивание началось.'
+};
 
 
 /* ---------- карточка книги ---------- */
