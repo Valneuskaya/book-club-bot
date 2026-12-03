@@ -54,7 +54,7 @@ a();t.onEvent("themeChanged",a)})();</script>
   </div>
   <div class="story-frame"><canvas id="storyCanvas" width="1080" height="1920" role="img" aria-label="Карточка итогов чтения"></canvas></div>
   <div class="story-nav"><button id="storyPrev">← Назад</button><span id="storyCounter">1 из 5</span><button id="storyNext">Дальше →</button></div>
-  <div class="story-actions"><button id="storyDownload">Скачать изображение</button><button id="storyShare">Поделиться</button></div>
+  <div class="story-actions"><button id="storyDownload">Скачать изображение</button></div>
   <p class="hint">Карточка сохраняется в вертикальном формате 1080 × 1920 — для публикации в историях.</p>
   <p id="storyStatus" class="story-status" role="status" aria-live="polite"></p>
 </section>
@@ -551,7 +551,7 @@ async function drawStoryCard(){
     if(topNames)storyText(ctx,'Наш профиль: '+topNames,88,1720,900,30,40,STORY_COLORS.ink,'600','Lato,Arial,sans-serif',2);
   }
   $('storyCanvas').setAttribute('aria-label','Карточка '+(storyIndex+1)+' из пяти: '+info.year);
-  $('storyStatus').textContent='Карточка готова к сохранению или отправке.';
+  $('storyStatus').textContent='Карточка готова к сохранению';
 }
 function drawStories(){drawStoryCard()}
 async function storyBlob(){return new Promise(resolve=>$('storyCanvas').toBlob(resolve,'image/png'))}
@@ -560,7 +560,7 @@ function storyFileName(){return 'Итоги-книжного-клуба-'+storyI
 $('storyPrev').onclick=()=>{storyIndex=(storyIndex+4)%5;drawStories()};
 $('storyNext').onclick=()=>{storyIndex=(storyIndex+1)%5;drawStories()};
 $('storyDownload').onclick=async()=>{const blob=await storyBlob();if(!blob){$('storyStatus').textContent='Не удалось подготовить изображение.';return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=storyFileName();a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('storyStatus').textContent='Скачивание началось.'};
-$('storyShare').onclick=async()=>{const blob=await storyBlob();if(!blob){$('storyStatus').textContent='Не удалось подготовить изображение.';return}const file=new File([blob],storyFileName(),{type:'image/png'});try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Итоги книжного клуба'});return}}catch(e){if(e.name==='AbortError')return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('storyStatus').textContent='Здесь отправка файлов недоступна — изображение скачано.'};
+
 
 /* ---------- карточка книги ---------- */
 function closeCard(){$('sheet').classList.remove('on')}
